@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem without personal data
+body:
+  - type: markdown
+    attributes:
+      value: Do not include your IPs, MACs, full sensor IDs, raw packet captures, tokens or gateway backups. Rain-gauge silence in dry weather is expected.
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and integration versions
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Sensor and gateway model (no serial numbers)
+  - type: textarea
+    id: problem
+    attributes:
+      label: Expected and observed behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Integration diagnostics (review before sharing)
