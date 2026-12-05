@@ -1,0 +1,77 @@
+{
+  "title": "Mobile Alerts Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mobile Alerts Local",
+        "description": "Receive supported sensors locally. Reserve the hub IP in your router. Only listed sensor IDs are accepted. This setup does not reconfigure or restart your hub. After setup, point its HTTP proxy to this Home Assistant host and the selected port. Cloud forwarding is optional and sends all hub uploads, including unlisted sensors.",
+        "data": {
+          "hub_ip": "Hub IPv4 address",
+          "hub_mac": "Hub MAC address",
+          "device_ids": "Sensor IDs (comma-separated)",
+          "port": "Local receiver port",
+          "rain_mm_per_tip": "Rain per tip (mm)",
+          "forward_to_cloud": "Forward hub uploads to the manufacturer cloud"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "Check IPv4, MAC, sensor IDs (03/08 prefix), port and rain calibration.",
+      "port_in_use": "Another configured hub already uses this port.",
+      "already_configured": "This hub is already configured.",
+      "hub_identity_changed": "To replace the hub, create a new integration entry. The MAC cannot be changed here."
+    },
+    "abort": {
+      "already_configured": "This hub is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mobile Alerts Local",
+        "description": "Receive supported sensors locally. Reserve the hub IP in your router. Only listed sensor IDs are accepted. This setup does not reconfigure or restart your hub. After setup, point its HTTP proxy to this Home Assistant host and the selected port. Cloud forwarding is optional and sends all hub uploads, including unlisted sensors.",
+        "data": {
+          "hub_ip": "Hub IPv4 address",
+          "hub_mac": "Hub MAC address",
+          "device_ids": "Sensor IDs (comma-separated)",
+          "port": "Local receiver port",
+          "rain_mm_per_tip": "Rain per tip (mm)",
+          "forward_to_cloud": "Forward hub uploads to the manufacturer cloud"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "Check IPv4, MAC, sensor IDs (03/08 prefix), port and rain calibration.",
+      "port_in_use": "Another configured hub already uses this port.",
+      "already_configured": "This hub is already configured.",
+      "hub_identity_changed": "To replace the hub, create a new integration entry. The MAC cannot be changed here."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "rain_total": {
+        "name": "Rain counter"
+      },
+      "rain_tips": {
+        "name": "Rain tips"
+      },
+      "last_measurement": {
+        "name": "Last measurement"
+      }
+    },
+    "binary_sensor": {
+      "low_battery": {
+        "name": "Battery low"
+      },
+      "hub_connected": {
+        "name": "Hub connected"
+      }
+    }
+  }
+}

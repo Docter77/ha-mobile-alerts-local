@@ -1,0 +1,77 @@
+{
+  "title": "Mobile Alerts Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mobile Alerts Local",
+        "description": "Unterstützte Sensoren lokal empfangen. Hub-IP im Router reservieren. Nur eingetragene Sensor-IDs werden übernommen. Diese Einrichtung ändert und startet den Hub nicht. Danach dessen HTTP-Proxy auf diesen Home-Assistant-Rechner und den gewählten Port einstellen. Die optionale Cloudweiterleitung sendet alle Hub-Telegramme, auch nicht eingetragene Sensoren.",
+        "data": {
+          "hub_ip": "IPv4-Adresse des Hubs",
+          "hub_mac": "MAC-Adresse des Hubs",
+          "device_ids": "Sensor-IDs (durch Komma getrennt)",
+          "port": "Port des lokalen Empfängers",
+          "rain_mm_per_tip": "Regenmenge je Kippung (mm)",
+          "forward_to_cloud": "Hub-Telegramme an die Hersteller-Cloud weiterleiten"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "IPv4, MAC, Sensor-IDs (Beginn 03/08), Port und Regenkalibrierung prüfen.",
+      "port_in_use": "Ein anderer eingerichteter Hub nutzt diesen Port bereits.",
+      "already_configured": "Dieser Hub ist bereits eingerichtet.",
+      "hub_identity_changed": "Für einen anderen Hub einen neuen Integrationseintrag anlegen. Die MAC ist hier nicht änderbar."
+    },
+    "abort": {
+      "already_configured": "Dieser Hub ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mobile Alerts Local",
+        "description": "Unterstützte Sensoren lokal empfangen. Hub-IP im Router reservieren. Nur eingetragene Sensor-IDs werden übernommen. Diese Einrichtung ändert und startet den Hub nicht. Danach dessen HTTP-Proxy auf diesen Home-Assistant-Rechner und den gewählten Port einstellen. Die optionale Cloudweiterleitung sendet alle Hub-Telegramme, auch nicht eingetragene Sensoren.",
+        "data": {
+          "hub_ip": "IPv4-Adresse des Hubs",
+          "hub_mac": "MAC-Adresse des Hubs",
+          "device_ids": "Sensor-IDs (durch Komma getrennt)",
+          "port": "Port des lokalen Empfängers",
+          "rain_mm_per_tip": "Regenmenge je Kippung (mm)",
+          "forward_to_cloud": "Hub-Telegramme an die Hersteller-Cloud weiterleiten"
+        }
+      }
+    },
+    "error": {
+      "invalid_settings": "IPv4, MAC, Sensor-IDs (Beginn 03/08), Port und Regenkalibrierung prüfen.",
+      "port_in_use": "Ein anderer eingerichteter Hub nutzt diesen Port bereits.",
+      "already_configured": "Dieser Hub ist bereits eingerichtet.",
+      "hub_identity_changed": "Für einen anderen Hub einen neuen Integrationseintrag anlegen. Die MAC ist hier nicht änderbar."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "humidity": {
+        "name": "Luftfeuchtigkeit"
+      },
+      "rain_total": {
+        "name": "Regenzähler"
+      },
+      "rain_tips": {
+        "name": "Kippungen"
+      },
+      "last_measurement": {
+        "name": "Letzte Messung"
+      }
+    },
+    "binary_sensor": {
+      "low_battery": {
+        "name": "Batterie schwach"
+      },
+      "hub_connected": {
+        "name": "Hub verbunden"
+      }
+    }
+  }
+}
